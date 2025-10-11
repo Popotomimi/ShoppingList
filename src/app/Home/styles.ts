@@ -23,7 +23,24 @@ export const styles = StyleSheet.create({
     backgroundColor: "#333",
     marginTop: 32,
     padding: 24,
+    paddingTop: 32,
     borderTopEndRadius: 24,
     borderTopStartRadius: 24,
+  },
+  header: {
+    width: "100%",
+    flexDirection: "row",
+    gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E1E6EC",
+    paddingBottom: 12,
+  },
+  clearButton: {
+    marginLeft: "auto",
+  },
+  clearText: {
+    fontSize: 15,
+    color: "#c3c3c3",
+    fontWeight: 600,
   },
 });
