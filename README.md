@@ -35,3 +35,6 @@ npm install
 
 ```bash
 npx expo start
+```
+
+Feito com 💙 por Roberto de Oliveira
