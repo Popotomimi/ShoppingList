@@ -43,4 +43,15 @@ export const styles = StyleSheet.create({
     color: "#c3c3c3",
     fontWeight: 600,
   },
+  separetor: {
+    borderTopWidth: 1,
+    borderColor: "#e1e6ec3a",
+    marginTop: 10,
+  },
+  empty: {
+    fontSize: 14,
+    color: "#808080",
+    textAlign: "center",
+    marginTop: 48,
+  },
 });
