@@ -22,7 +22,7 @@ Aplicativo mobile desenvolvido com **React Native** e **Expo** para ajudar usuá
 1. Clone o repositório:
 
 ```bash
-git clone [https://github.com//lista-de-compras.git](https://github.com/Popotomimi/ShoppingList.git)
+git clone https://github.com/Popotomimi/ShoppingList.git
 
 ```
 2. Instale as dependencias: 
