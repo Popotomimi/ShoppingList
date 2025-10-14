@@ -1,33 +1,63 @@
-import { Image, View, TouchableOpacity, Text, FlatList } from "react-native";
+import {
+  Image,
+  View,
+  TouchableOpacity,
+  Text,
+  FlatList,
+  Alert,
+} from "react-native";
 import { styles } from "./styles";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 import { Filter } from "@/components/Filter";
 import { FilterStatus } from "@/types/FilterStatus";
 import { Item } from "@/components/Item";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { itemsStorage, ItemStorage } from "@/storage/itemsStorage";
 
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.DONE, FilterStatus.PENDING];
-const ITEMS = [
-  { id: "1", status: FilterStatus.DONE, description: "Café" },
-  { id: "2", status: FilterStatus.PENDING, description: "Macarrão" },
-  { id: "3", status: FilterStatus.DONE, description: "Arroz" },
-  { id: "4", status: FilterStatus.PENDING, description: "Feijão" },
-  { id: "5", status: FilterStatus.PENDING, description: "Batata" },
-  { id: "6", status: FilterStatus.DONE, description: "Suco" },
-];
 
 export function Home() {
   const [filter, setFilter] = useState(FilterStatus.PENDING);
+  const [description, setDescription] = useState("");
+  const [items, setItems] = useState<ItemStorage[]>([]);
+
+  async function handleAdd() {
+    if (!description.trim()) {
+      return Alert.alert("Adcionar", "Informe a descrição para adicionar");
+    }
+
+    const newItem = {
+      id: Math.random().toString(36).substring(2),
+      description,
+      status: FilterStatus.PENDING,
+    };
+
+    await itemsStorage.add(newItem);
+    await getItems();
+  }
+
+  async function getItems() {
+    try {
+      const response = await itemsStorage.get();
+      setItems(response);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    getItems();
+  }, []);
 
   return (
     <View style={styles.container}>
       <Image style={styles.logo} source={require("@/assets/logo.png")} />
 
       <View style={styles.form}>
-        <Input placeholder="Adicionar item" />
+        <Input placeholder="Adicionar item" onChangeText={setDescription} />
 
-        <Button text="Adicionar" />
+        <Button text="Adicionar" onPress={handleAdd} />
       </View>
 
       <View style={styles.content}>
@@ -46,7 +76,7 @@ export function Home() {
         </View>
 
         <FlatList
-          data={ITEMS}
+          data={items}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <Item
@@ -56,7 +86,7 @@ export function Home() {
             />
           )}
           showsVerticalScrollIndicator={false}
-          ItemSeparatorComponent={() => <View style={styles.separetor}> </View>}
+          ItemSeparatorComponent={() => <View style={styles.separetor} />}
           ListEmptyComponent={() => (
             <Text style={styles.empty}>Nenhum texto aqui.</Text>
           )}
