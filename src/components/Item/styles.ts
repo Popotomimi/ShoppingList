@@ -13,4 +13,9 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 600,
   },
+  editText: {
+    fontSize: 14,
+    color: "#4EA8DE",
+    marginRight: 15,
+  },
 });
